@@ -56,14 +56,16 @@
     <!-- PROFILE SECTION -->
     <section id="profile">
       <div class="avatar-ring">
-        <div class="avatar-inner">👑</div>
+        <div class="avatar-inner">
+          <img src="mom.jpg" alt="Mom" class="avatar-img" onerror="this.style.display='none';this.parentElement.innerHTML='👑';"/>
+        </div>
       </div>
       <h1 class="profile-name">MOM <span class="verified">✔</span></h1>
       <p class="profile-bio">Certified Queen · CEO of This Family · Legend</p>
       <div class="profile-meta">
         <span>📍 Our Hearts</span>
         <span>🔗 mom.viral</span>
-        <span>📅 Joined: Day 1</span>
+        <span>📅 Mom for <span id="days-count">—</span> days</span>
       </div>
     </section>
 
@@ -121,16 +123,69 @@
       </div>
     </section>
 
-    <!-- DAY PLAN STORIES -->
-    <section id="stories">
-      <h2 class="section-title">Today's Plan</h2>
-      <div class="stories-row">
-        <button class="story-circle" data-plan="morning"><span>☀️</span><small>Morning</small></button>
-        <button class="story-circle" data-plan="afternoon"><span>🌤️</span><small>Afternoon</small></button>
-        <button class="story-circle" data-plan="evening"><span>🌙</span><small>Evening</small></button>
-        <button class="story-circle active" data-plan="fullday"><span>📋</span><small>Full Day</small></button>
+    <!-- WALL OF FAME -->
+    <section id="wall-of-fame">
+      <h2 class="section-title">💬 Wall of Fame</h2>
+      <div id="fame-posts"></div>
+    </section>
+
+    <!-- HUG BUTTON -->
+    <section id="hug-section">
+      <h2 class="section-title">🤗 Send a Hug</h2>
+      <p class="hug-sub">Tap the heart and I'll feel it instantly 💕</p>
+      <button id="hug-btn">
+        <span class="hug-emoji">🤗</span>
+        <span class="hug-label">SEND HUG</span>
+      </button>
+      <p id="hug-counter">Hugs sent: <span id="hug-count">0</span></p>
+    </section>
+
+    <!-- VOUCHERS -->
+    <section id="vouchers">
+      <h2 class="section-title">🎫 Your Free Vouchers</h2>
+      <p class="voucher-sub">Tap any voucher to redeem it — I'll get the message!</p>
+      <div class="voucher-grid">
+        <button class="voucher-card" data-voucher="🎬 Movie Night — Mom picks the movie, we bring the snacks!">
+          <span class="v-icon">🎬</span><span class="v-title">Movie Night</span><span class="v-desc">You pick, we watch</span>
+        </button>
+        <button class="voucher-card" data-voucher="💆 Spa Day — Full relaxation mode. You deserve it, Queen!">
+          <span class="v-icon">💆</span><span class="v-title">Spa Day</span><span class="v-desc">Pamper the Queen</span>
+        </button>
+        <button class="voucher-card" data-voucher="🛍️ Shopping Spree — Cart's empty and wallet's ready. Let's go!">
+          <span class="v-icon">🛍️</span><span class="v-title">Shopping Spree</span><span class="v-desc">No budget limits</span>
+        </button>
+        <button class="voucher-card" data-voucher="🍳 Breakfast in Bed — Stay in bed. We're handling the kitchen.">
+          <span class="v-icon">🍳</span><span class="v-title">Breakfast in Bed</span><span class="v-desc">We cook, you chill</span>
+        </button>
+        <button class="voucher-card" data-voucher="🛋️ Day Off — Zero chores. Zero cooking. Zero responsibilities.">
+          <span class="v-icon">🛋️</span><span class="v-title">Full Day Off</span><span class="v-desc">Zero responsibilities</span>
+        </button>
+        <button class="voucher-card" data-voucher="🍽️ Dinner Out — Fancy dinner, her pick, our treat. Let's feast!">
+          <span class="v-icon">🍽️</span><span class="v-title">Dinner Out</span><span class="v-desc">Her pick, our treat</span>
+        </button>
       </div>
-      <div id="plan-card" class="plan-card"></div>
+    </section>
+
+    <!-- DM SECTION -->
+    <section id="dm-section">
+      <h2 class="section-title">💌 DM Me, Mom!</h2>
+      <p class="dm-sub">Quick messages — tap to send me a WhatsApp instantly</p>
+      <div class="dm-chat">
+        <div class="dm-bubble them">Hey Mom! What do you wanna do today? 🥰</div>
+        <div class="dm-bubble them">Pick anything — it's YOUR day! 👑</div>
+      </div>
+      <div class="dm-quick-replies" id="dm-replies">
+        <button class="dm-reply" data-msg="Let's go out for lunch! 🍽️">🍽️ Lunch out!</button>
+        <button class="dm-reply" data-msg="I want a movie marathon today 🎬🍿">🎬 Movie time!</button>
+        <button class="dm-reply" data-msg="Take me shopping! 🛍️✨">🛍️ Shopping!</button>
+        <button class="dm-reply" data-msg="I just want to relax at home today 🛋️💕">🛋️ Chill at home</button>
+        <button class="dm-reply" data-msg="Surprise me! 🎁🥳">🎁 Surprise me!</button>
+        <button class="dm-reply" data-msg="I love you so much 💖🤗">💖 Love you!</button>
+      </div>
+      <div class="dm-custom">
+        <input type="text" id="dm-input" placeholder="Type your own message..."/>
+        <button id="dm-send">Send 💬</button>
+      </div>
     </section>
 
   </main>
