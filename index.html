@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <meta name="description" content="Mom Goes Viral — a real-time social media dashboard celebrating the world's greatest Mom."/>
+  <meta name="theme-color" content="#07070F"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <title>📱 MOM GOES VIRAL — Live Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ══ TICKER TAPE ══ -->
+  <div id="ticker">
+    <div class="ticker-track">
+      <span>MOM IS TRENDING 🔥</span><span>·</span>
+      <span>#1 IN OUR HEARTS 💖</span><span>·</span>
+      <span>GOING VIRAL 🚀</span><span>·</span>
+      <span>WORLD'S BEST MOM 👑</span><span>·</span>
+      <span>CERTIFIED QUEEN ✨</span><span>·</span>
+      <span>MOM IS TRENDING 🔥</span><span>·</span>
+      <span>#1 IN OUR HEARTS 💖</span><span>·</span>
+      <span>GOING VIRAL 🚀</span><span>·</span>
+      <span>WORLD'S BEST MOM 👑</span><span>·</span>
+      <span>CERTIFIED QUEEN ✨</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ══ STICKY TOP BAR ══ -->
+  <nav id="topbar">
+    <div class="topbar-left">
+      <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+      <span id="clock">00:00:00</span>
+    </div>
+    <div class="topbar-right">
+      <span class="trending-tag">#BestMomEver</span>
+      <span class="trending-label">Trending</span>
+    </div>
+  </nav>
+
+  <!-- ══ FLOATING HEARTS CONTAINER ══ -->
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <!-- ══ NOTIFICATION TOAST AREA ══ -->
+  <div id="notif-area"></div>
+
+  <!-- ══ MAIN SCROLL ══ -->
+  <main id="app">
+
+    <!-- PROFILE SECTION -->
+    <section id="profile">
+      <div class="avatar-ring">
+        <div class="avatar-inner">👑</div>
+      </div>
+      <h1 class="profile-name">MOM <span class="verified">✔</span></h1>
+      <p class="profile-bio">Certified Queen · CEO of This Family · Legend</p>
+      <div class="profile-meta">
+        <span>📍 Our Hearts</span>
+        <span>🔗 mom.viral</span>
+        <span>📅 Joined: Day 1</span>
+      </div>
+    </section>
+
+    <!-- LIVE STATS -->
+    <section id="stats">
+      <div class="stat-card" id="stat-loves">
+        <span class="stat-emoji">❤️</span>
+        <span class="stat-num" data-count="0">0</span>
+        <span class="stat-label">Loves</span>
+      </div>
+      <div class="stat-card" id="stat-cheers">
+        <span class="stat-emoji">🥂</span>
+        <span class="stat-num" data-count="0">0</span>
+        <span class="stat-label">Cheers</span>
+      </div>
+      <div class="stat-card" id="stat-celebrating">
+        <span class="stat-emoji">🌍</span>
+        <span class="stat-num" data-count="0">0</span>
+        <span class="stat-label">Celebrating</span>
+      </div>
+    </section>
+
+    <!-- LOVE NOTES PER SECOND -->
+    <div id="lnps">
+      <span class="lnps-icon">💌</span>
+      <span class="lnps-text">Love notes per second:</span>
+      <span class="lnps-value" id="lnps-val">0</span>
+    </div>
+
+    <!-- TRENDING HASHTAGS -->
+    <section id="hashtags">
+      <h2 class="section-title">Trending Now</h2>
+      <div class="hashtag-list">
+        <div class="hashtag-item">
+          <span class="ht-rank">1</span>
+          <div class="ht-info">
+            <span class="ht-name">#BestMomEver</span>
+            <span class="ht-posts" data-base="842000">842K posts</span>
+          </div>
+        </div>
+        <div class="hashtag-item">
+          <span class="ht-rank">2</span>
+          <div class="ht-info">
+            <span class="ht-name">#QueenMom</span>
+            <span class="ht-posts" data-base="531000">531K posts</span>
+          </div>
+        </div>
+        <div class="hashtag-item">
+          <span class="ht-rank">3</span>
+          <div class="ht-info">
+            <span class="ht-name">#MomGoesViral</span>
+            <span class="ht-posts" data-base="299000">299K posts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY PLAN STORIES -->
+    <section id="stories">
+      <h2 class="section-title">Today's Plan</h2>
+      <div class="stories-row">
+        <button class="story-circle" data-plan="morning"><span>☀️</span><small>Morning</small></button>
+        <button class="story-circle" data-plan="afternoon"><span>🌤️</span><small>Afternoon</small></button>
+        <button class="story-circle" data-plan="evening"><span>🌙</span><small>Evening</small></button>
+        <button class="story-circle active" data-plan="fullday"><span>📋</span><small>Full Day</small></button>
+      </div>
+      <div id="plan-card" class="plan-card"></div>
+    </section>
+
+  </main>
+
+  <!-- ══ REACT BAR (FIXED BOTTOM) ══ -->
+  <div id="react-bar">
+    <button class="react-btn" data-emoji="❤️"><span class="r-emoji">❤️</span><span class="r-count">0</span></button>
+    <button class="react-btn" data-emoji="🥹"><span class="r-emoji">🥹</span><span class="r-count">0</span></button>
+    <button class="react-btn" data-emoji="🔥"><span class="r-emoji">🔥</span><span class="r-count">0</span></button>
+    <button class="react-btn" data-emoji="👑"><span class="r-emoji">👑</span><span class="r-count">0</span></button>
+    <button class="react-btn" data-emoji="🌸"><span class="r-emoji">🌸</span><span class="r-count">0</span></button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
